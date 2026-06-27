@@ -1,0 +1,51 @@
+# Raipur-Bhilai Dust Mitigation Dashboard Walkthrough
+
+An interactive single-page dashboard designed with a premium deep blue background and white typography, showcasing demographic pain points (Page 1) and the optimized engineering/retrofit solutions (Page 2) for the Raipur-Bhilai transport corridor.
+
+## 🚀 Key Features Built
+
+### Page 1: Corridor & Pain Areas Demographic Map
+1. **Interactive Hotspot Selector**: Lists key pollution zones (Siltara, Urla, Tatibandh, Kumhari, Bhilai Bypass, Mandir Hasaud).
+2. **Custom Vector (SVG) Map**: Displays the regional transport boundaries (Durg & Raipur districts), the NH-53 shipping corridor, and Ring Road 1 bypasses with dynamic pulsing markers.
+3. **Demographic Profile Drawer**: Real-time readouts of local population, dominant dust types, truck frequencies (hourly), health case trends, and traffic delay additions.
+4. **Pollution Attribution Bar Charts**: Breaks down source apportionment of PM10 into heavy truck spillage vs industrial chimneys vs road resuspension.
+5. **Interactive District Tooltips**: Hovering over Raipur or Durg outlines reveals boundary stats.
+
+### Page 2: Technology Retrofit & Analytics (Before vs After)
+1. **Interactive CAD Truck Schematic**: Clickable SVG representation of a mineral dumper highlighting 4 retrofit components:
+   - **(1) Cargo Cover**: 900 GSM Anti-static PVC fabric.
+   - **(2) EPDM Gaskets**: Solenoid-controlled pneumatically-inflated tailgate seals.
+   - **(3) Aerodynamic Spoiler**: Carbon-fiber roof flow deflector/passive air curtain.
+   - **(4) Electrostatic Mister**: CSIR-CSIO induction-charged micro-misting nozzle arrays.
+2. **Dynamic Retrofit Switches**: Toggling retrofits on/off immediately recalculates environmental and commercial metrics.
+3. **Environmental Simulator Sliders**: Adjust daily corridor truck volume, average speed, and ambient wind speed.
+4. **Before vs After Data Sheet**: Compares exact numerical values:
+   - Fugitive dust spillage per trip (e.g. 250 kg reduced to 0.8 kg).
+   - Regional daily dust spillage (e.g. 2,375 Tons reduced to 7.6 Tons).
+   - Corridor PM10 concentrations (reduced by up to 87%).
+   - Annual raw mineral economic loss (reduced from ₹28+ Cr to ₹0.09 Cr).
+   - Public health treatment costs (reduced from ₹12+ Cr to ₹1.85 Cr).
+   - Water consumption rates (specifically low water use for the electrostatic mist: 1.2 L/hr).
+5. **Dynamic ROI Banner**: Computes the capital payback period in months (ranging from 5 to 12 months) based on Capex spent vs raw material saved.
+
+---
+
+## 🛠️ Verification & Test Plan
+
+To verify this application, run a local development server and interact with the elements.
+
+### Running the Web Server
+Execute the following command in the project directory (`C:\Users\VIVAN GOEL\.gemini\antigravity\scratch\dust-mitigation-dashboard`):
+```powershell
+python -m http.server 8000
+```
+Then, open your browser and navigate to:
+[http://localhost:8000](http://localhost:8000)
+
+### Manual Test Checklist
+1. **Page Navigation**: Click the navigation buttons at the top to toggle between Page 1 and Page 2. Verify the layout changes instantly and cleanly.
+2. **Map Interaction**: Click on "Siltara" on the map or in the list. The demographic stats on the right should update to Siltara's details, and the top KPIs should change to match.
+3. **Map Hover**: Hover your mouse cursor over Durg or Raipur districts on the SVG map. A tooltip should display showing the district name and risk level.
+4. **Truck Retrofit Details**: On Page 2, click the numbered hotspot buttons on the truck schematic (1, 2, 3, or 4). The technical drawer below the truck should display the corresponding specifications.
+5. **Retrofit Toggles**: Turn off the "PVC Tarp Cover" and "EPDM Gaskets" using the switches. Notice that the dumper graphic changes (the orange cover and green gasket indicator hide) and the "Retrofit Numbers" in the comparison table immediately increase, indicating higher dust leakage.
+6. **Slider Control**: Drag the "Average Truck Speed" or "Daily Truck Corridor Trips" sliders. Watch the economic savings and PM10 concentrations dynamically recalculate in real-time.
